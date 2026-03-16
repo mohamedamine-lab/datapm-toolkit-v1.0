@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #060B18;
+  --bg-surface: #0D1424;
+  --bg-elevated: #141D2E;
+  --border: #1E2D45;
+  --border-bright: #2A3F5F;
+  --accent: #5B7FFF;
+  --accent-bright: #7B9FFF;
+  --accent-glow: rgba(91, 127, 255, 0.15);
+  --text-primary: #F0F4FF;
+  --text-secondary: #8899BB;
+  --text-tertiary: #506080;
+  --success: #00D084;
+  --warning: #FFB547;
+  --error: #FF5B5B;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1E2D45; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2A3F5F; }
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #5B7FFF 0%, #7B9FFF 50%, #A0B8FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient background */
+.animated-gradient {
+  background: linear-gradient(-45deg, #060B18, #0D1424, #0A1230, #060B18, #0F1A35);
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 100% 0%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image: radial-gradient(circle, #1E2D45 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 60px rgba(91, 127, 255, 0.12), 0 0 120px rgba(91, 127, 255, 0.06);
+}
+
+.glow-accent-sm {
+  box-shadow: 0 0 30px rgba(91, 127, 255, 0.1);
+}
+
+/* Markdown table styling */
+.prose table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+.prose th { background-color: rgba(91, 127, 255, 0.08); font-weight: 600; text-align: left; }
+.prose td, .prose th { padding: 0.5rem 0.75rem; border: 1px solid #1E2D45; font-size: 0.85rem; }
+.prose tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.015); }
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Button glow hover */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, rgba(91, 127, 255, 0.3), transparent, rgba(91, 127, 255, 0.3));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+.btn-glow:hover::before {
+  opacity: 1;
+}
